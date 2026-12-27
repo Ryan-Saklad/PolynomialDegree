@@ -1,0 +1,9 @@
+module
+
+public import PolynomialDegree.Statistics.Estimation.WeightingAngle
+public import PolynomialDegree.Statistics.Estimation.WeightingAngleCoefficient
+public import PolynomialDegree.Statistics.Estimation.WeightingAngleGap
+public import PolynomialDegree.Statistics.Estimation.WeightingAngleMomentProduct
+public import PolynomialDegree.Statistics.Estimation.WeightingAngleToeplitzAt
+public import PolynomialDegree.Statistics.Estimation.WeightingAngleUnique
+public import PolynomialDegree.Statistics.Estimation.WeightingBall

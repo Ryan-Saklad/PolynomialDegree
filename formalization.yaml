@@ -1,0 +1,310 @@
+version: v0.4
+
+project:
+  name: "How High a Polynomial Degree Is Needed to Beat Linear Estimation?"
+  description: >-
+    A fair coin reveals either x or y (along with which coordinate was revealed) for an unknown
+    triple (x, y, z) in the closed Euclidean ball x² + y² + z² ≤ 2. To estimate the weighted
+    total x + y + b z under worst-case expected squared error using arbitrary functions (Q₀, Q₁)
+    with no unbiasedness or measurability assumptions, how high a polynomial degree is needed for
+    any strict improvement over the best linear rule? We classify all real hidden weights b
+    exactly (Theorem 1): linear estimation is minimax among all rules when b = 0, b² ≥ 2, or
+    T = π / (4 arctan(b² / 2)) = h + r (odd h ≥ 1, 0 ≤ r < 2) satisfies r = 0 or r = 1 / m for a
+    positive integer m; otherwise, with m = ⌈1 / r⌉, the first improving degree is d_*(b) = 2 m h + 3,
+    with the linear rule uniquely minimax through degree 2 m h + 2 already on the sphere and
+    strictly beaten on the whole ball by a common degree-(2 m h + 3) polynomial. Every odd degree
+    from five onward arises on a nonempty open interval of positive weights and no other finite
+    degree occurs (Corollary 2); the gain available even to unrestricted rules is bounded above by
+    4 π / (m⁴ h³) ≤ 32 π / (d - 3)³ (Theorem 3). We also formalize real cosine Toeplitz
+    quadrature with prescribed-angle atoms (Lemma 8), the cleared-denominator Toeplitz moment
+    determinant specializing Pastro's moments (Lemma 9), an independent rational degree-seven
+    certificate for the ordinary mean (Theorem 12, Appendix A), and an explicit resonant
+    finite-grid quadrature and sphere uniqueness proof at T = 2 K + 1 / 2 (Appendix B, Lemma 13
+    and Proposition 14).
+  authors:
+    - Ryan Saklad
+  responsible_maintainers:
+    - Ryan Saklad
+  license: Apache-2.0
+
+classification:
+  arxiv: [math.ST, math.CA, math.OC]
+  msc2020: [62C20]
+
+sources:
+  - title: "How High a Polynomial Degree Is Needed to Beat Linear Estimation?"
+    authors:
+      - Ryan Saklad
+    type: original-proof
+    relationship: other
+    author_endorsement: participated
+    note: >-
+      Original mathematical proofs and Lean 4 formalization establishing the complete first
+      improving polynomial degree classification and exceptional linear-minimax parameter set
+      (Theorem 1), realization of every odd degree ≥ 5 on open intervals (Corollary 2),
+      quantitative 4 π / (m⁴ h³) ≤ 32 π / (d - 3)³ unrestricted gain bound (Theorem 3),
+      independent rational degree-seven certificate for the ordinary mean (Theorem 12, Appendix A),
+      and explicit resonant finite-grid quadrature and sphere uniqueness at T = 2 K + 1 / 2
+      (Appendix B, Lemma 13 and Proposition 14). Two key algebraic ingredients specialize classical
+      prior work: Lemma 8 (finite cosine quadrature) is the real cosine consequence of the
+      classical Carathéodory (1911), Carathéodory-Fejér (1911), and Yang-Xie (2018) trigonometric
+      moment representation (proved directly via equal-Gram orthogonal reflections following
+      Gurvits-Barnum 2002 and Chao-Vandenberghe 2016); Lemma 9 (the moment determinant)
+      specializes Pastro's (1985) Laurent moments and the Vinet-Zhedanov (2001) / Zhedanov (2020)
+      determinant formula, with a real column-elimination proof specializing Krattenthaler (1999,
+      Lemma 3).
+  - title: "Worst-case analysis for randomly collected data"
+    authors:
+      - J. Y. Chen
+      - G. Valiant
+      - P. Valiant
+    id: "Advances in Neural Information Processing Systems 33, 2020 (arXiv:1911.03605, Appendix D, Example 4)"
+    type: paper
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Direct statistical antecedent comparing draw-dependent semilinear estimators against arbitrary nonlinear rules under worst-case expected squared error."
+  - title: "Faster algorithms and constant lower bounds for the worst-case expected error"
+    authors:
+      - J. Brown-Cohen
+    id: "Advances in Neural Information Processing Systems 34, 2021 (arXiv:2112.13832)"
+    type: paper
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Studies the semilinear benchmark on a Euclidean ball (Theorem 2.4) and constant lower bounds for worst-case expected error."
+  - title: "CausalSmith: a formally grounded, self-improving agentic framework for automated research in causal inference"
+    authors:
+      - J. Tan
+      - V. Syrgkanis
+    id: "arXiv:2607.22511, 2026"
+    type: paper
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Describes the automated research framework used for the off-policy estimation study."
+  - title: "Off-policy Fourier overlap"
+    authors:
+      - CausalSmith
+    id: "https://huggingface.co/datasets/jytan12/causalsmith-runs/blob/e81c31bc0573e25405e95d711b481c8e54b87783/downgraded/exp_offpolicy_fourier_overlap_minimax_frontier_v1.tar.zst"
+    type: other
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Archived run studying assignment designs and asking how much unrestricted estimation can improve on linear estimation in worst-case risk."
+  - title: "Spectral transformations of the Laurent biorthogonal polynomials, II. Pastro polynomials"
+    authors:
+      - L. Vinet
+      - A. Zhedanov
+    id: "Canadian Mathematical Bulletin 44:337-345, 2001 (doi:10.4153/CMB-2001-034-3)"
+    type: paper
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Closest classical antecedent for the moment determinant formula in Lemma 9: taking μ = i, ν = -i, β = -1/A, q = -A² in equations (3.16)-(3.20) yields the product determinant for Pastro's (1985) moments (see also Zhedanov, SIGMA 16:140, 2020)."
+  - title: "Orthogonal polynomials and some q-beta integrals of Ramanujan"
+    authors:
+      - P. I. Pastro
+    id: "Journal of Mathematical Analysis and Applications 112:517-540, 1985 (doi:10.1016/0022-247X(85)90261-6)"
+    type: paper
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Introduces the orthogonal polynomial family whose Laurent moments specialize to the cosine moments C_j of Lemma 9."
+  - title: "q-Ultraspherical polynomials for q a root of unity"
+    authors:
+      - V. Spiridonov
+      - A. Zhedanov
+    id: "Letters in Mathematical Physics 37:173-180, 1996 (arXiv:q-alg/9605033)"
+    type: paper
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Finite orthogonality of q-ultraspherical polynomials at roots of unity, providing classical orthogonal-polynomial context for rational-multiple truncation of the Pastro moment sequence."
+  - title: "Zeros and orthogonality of the Askey-Wilson polynomials for q a root of unity"
+    authors:
+      - V. Spiridonov
+      - A. Zhedanov
+    id: "Duke Mathematical Journal 89:283-305, 1997 (arXiv:q-alg/9605034)"
+    type: paper
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Finite orthogonality and zero structure of Askey-Wilson polynomials at roots of unity, contextualizing finite-grid quadrature at rational parameter ratios."
+  - title: "Advanced determinant calculus"
+    authors:
+      - C. Krattenthaler
+    id: "Séminaire Lotharingien de Combinatoire 42, Article B42q, 1999 (arXiv:math/9902004)"
+    type: paper
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Lemma 3 (equation (2.8)) is the general determinant identity specialized by the direct real column elimination proof of Lemma 9."
+  - title: "Über den Variabilitätsbereich der Fourier'schen Konstanten von positiven harmonischen Funktionen"
+    authors:
+      - C. Carathéodory
+    id: "Rendiconti del Circolo Matematico di Palermo 32:193-217, 1911 (doi:10.1007/BF03014795)"
+    type: paper
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Classical trigonometric moment representation theorem (with Carathéodory and Fejér, Rend. Circ. Mat. Palermo 32:218-239, 1911) underlying Lemma 8."
+  - title: "Frequency-selective Vandermonde decomposition of Toeplitz matrices with applications"
+    authors:
+      - Z. Yang
+      - L. Xie
+    id: "Signal Processing 142:157-167, 2018 (doi:10.1016/j.sigpro.2017.07.024; arXiv:1605.02431)"
+    type: paper
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Modern matrix proof of Toeplitz Vandermonde decomposition with prescribed frequency (Theorem 1, eqs. (6)-(10)), paralleling the equal-Gram reflection proof of Lemma 8 (see also Gurvits-Barnum 2002 and Chao-Vandenberghe 2016)."
+  - title: "Positive trigonometric quadrature formulas and quadrature on the unit circle"
+    authors:
+      - F. Peherstorfer
+    id: "Mathematics of Computation 80:1685-1701, 2011 (doi:10.1090/S0025-5718-2011-02414-2; arXiv:1001.2451)"
+    type: paper
+    relationship: background
+    author_endorsement: not-contacted
+    note: "General theory of positive trigonometric quadrature formulas on the unit circle (Theorem 3.1), contextualizing the explicit shifted grid certificate in Appendix B (Lemma 13)."
+  - title: "A hierarchy of near-optimal policies for multistage adaptive optimization"
+    authors:
+      - D. Bertsimas
+      - D. A. Iancu
+      - P. A. Parrilo
+    id: "IEEE Transactions on Automatic Control 56:2809-2824, 2011 (doi:10.1109/TAC.2011.2162878)"
+    type: paper
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Studies polynomial-degree hierarchies for decision rules in robust adaptive optimization."
+  - title: "Computational barriers to estimation from low-degree polynomials"
+    authors:
+      - T. Schramm
+      - A. S. Wein
+    id: "Annals of Statistics 50:1833-1858, 2022 (doi:10.1214/22-AOS2179; arXiv:2008.02269v2)"
+    type: paper
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Low-degree polynomial estimation barriers via projection against polynomial tests (Fact 1.1)."
+  - title: "Minimax team decision problems"
+    authors:
+      - A. Gattami
+      - B. Bernhardsson
+    id: "Proceedings of the American Control Conference, pp. 766-771, 2007 (doi:10.1109/ACC.2007.4282858)"
+    type: paper
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Deterministic linear quadratic team minimaxity under all-state homogeneous bounds (Theorem 1; see also Gattami 2012, arXiv:1209.2551, and Gattami 2015/2017, arXiv:1506.00777v1 / IEEE TCNS 4:555-563), contrasted with fixed-radius balls in Section 6."
+  - title: "Minimax risk over hyperrectangles, and implications"
+    authors:
+      - D. L. Donoho
+      - R. C. Liu
+      - B. MacGibbon
+    id: "Annals of Statistics 18:1416-1437, 1990 (doi:10.1214/aos/1176347758)"
+    type: paper
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Universal factor for estimating the entire Gaussian signal over hyperrectangles under squared error (p. 1417). Pinsker treats the entire signal over ellipsoids under his asymptotic hypotheses. Ibragimov and Has'minskii compare risks for scalar linear functionals in Theorem 3."
+  - title: "Bayes and minimax procedures in sampling from finite and infinite populations I"
+    authors:
+      - O. P. Aggarwal
+    id: "Annals of Mathematical Statistics 30:206-218, 1959"
+    type: paper
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Classical finite-population minimax sampling context (alongside Hodges-Lehmann 1982, Lehmann-Casella 1998, Stenger-Gabler-Schmidt 2002, Hull 2026, and Sudijono-Dobriban-Tchetgen Tchetgen 2026)."
+
+related_formalizations:
+  - id: "https://github.com/coracle-us/conjectures/blob/1ac141636871edff8a269c7dd843e98edfebe404/preprints/toeplitz-rank-thresholds/proofs/lean/Pencils.lean"
+    relationship: independent
+    note: >-
+      Prior independent Lean 4 formalization by Jon McBee (Sharp rank thresholds for multilevel
+      Toeplitz matrices, Hexagon 2612.01729v1, 2026, Theorem 1,
+      Pencils.vandermonde_below_threshold) proving a more general complex Vandermonde
+      decomposition that specializes to one variable of positive degree. Neither imported nor
+      adapted; our formalization proves the real cosine quadrature directly via orthogonal
+      reflections and the spectral theorem for U + U⁻¹ using only Mathlib with no vendored
+      third-party Lean libraries.
+
+status:
+  scope: >-
+    Challenge.lean states seven principal theorems in elementary finite-dimensional real analysis
+    and linear algebra using only Mathlib imports: the complete hidden-coefficient classification
+    (Theorem 1), realization of every odd degree ≥ 5 on open intervals and exclusion of all other
+    finite degrees (Corollary 2), the quantitative 4 π / (m⁴ h³) ≤ 32 π / (d - 3)³ unrestricted
+    gain bound (Theorem 3), real cosine Toeplitz quadrature with prescribed-angle atoms (Lemma 8),
+    the cleared-denominator Toeplitz moment determinant identity (Lemma 9), the independent
+    rational degree-seven certificate for the ordinary mean on the ball (Theorem 12, Appendix A),
+    and the resonant finite-grid threshold and sphere uniqueness at T = 2 K + 1 / 2 (Appendix B,
+    Lemma 13 and Proposition 14).
+  completeness: complete
+  deliverables:
+    - name: Solution
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+
+automation:
+  methods:
+    - method: agent
+      tool_setup: >-
+        Claude Opus 5.6, GPT 6.3 Astra, and Gemini 4 Neon developed proofs and formalizations
+        under Ryan Saklad's direction. Lean 4 checked all formal proofs against Mathlib.
+  notes: >-
+    Most arguments, Lean 4 proofs, and exposition were produced by Claude Opus 5.6,
+    GPT 6.3 Astra, and Gemini 4 Neon under Ryan Saklad's direction.
+
+fidelity:
+  divergences: >-
+    Challenge.lean represents a decision rule directly as a pair of functions Rule := Bool → ℝ → ℝ
+    (canonically equivalent to singleton-panel sampling rules in the supporting modules) and states
+    lower bounds directly via explicit worst-case witness points on the sphere x₀² + x₁² + x₂² = 2
+    without assuming existence of an optimal unrestricted rule. In TotalThreshold b a E d, the
+    index d is the largest degree with unique linear minimizer (so d + 1 = 2 m h + 3 is the first
+    improving degree). Corollary 2 is proved directly in Solution.lean in its full open-interval
+    form using strict monotonicity of tangent and arctangent on (0, π/4). Four further interface
+    details: (a) finite_cosine_quadrature exposes the positive linear functional signature for
+    positive definite Toeplitz matrices (constructed in Solution.lean as a finite positive
+    quadrature); (b) moment_determinant states the cleared-denominator Toeplitz/Hankel determinant
+    identity (the positive-definiteness corollary follows immediately and is proved in the
+    accompanying library as moment_pd); (c) ordinary_mean_degree_seven existentially quantifies the
+    optimal linear weight w (realized in Solution.lean by w = fun _ => 1/2); and
+    (d) resonant_grid_threshold_and_uniqueness proves Proposition 14 and the threshold 4 K + 1
+    using Lemma 13 in the accompanying library. The Section 6 all-radii homogeneous team comparison
+    and the complex Pastro / Vinet-Zhedanov substitution identification are given in prose in the
+    manuscript.
+
+review:
+  status: agent-reviewed
+  notes: >-
+    Independent automated audits verified statement fidelity, quantifier scope, and axiom purity
+    against the manuscript. The work has not undergone traditional peer review.
+
+alignment:
+  namespace: PolynomialDegree.Main
+  statements:
+    - source: "Theorem 1 (Classification)"
+      lean: PolynomialDegree.Main.total_classification
+      module: Solution
+      status: proved
+      note: "Complete classification for every real hidden coefficient b: b = 0, b² ≥ 2, and 0 < b² < 2 with exact exceptional set and first improving degree 2 m h + 3 (sphere uniqueness through 2 m h + 2)."
+    - source: "Corollary 2 (Every odd degree ≥ 5 on an open interval)"
+      lean: PolynomialDegree.Main.every_odd_degree_open_interval
+      module: Solution
+      status: proved
+      note: "Every odd degree 2 m + 3 (m ≥ 1) occurs as the first improving degree on a nonempty open interval (b₁, b₂) ⊆ (0, √2), and no other finite first improving degree occurs."
+    - source: "Theorem 3 (Size of the gain)"
+      lean: PolynomialDegree.Main.gain_bound
+      module: Solution
+      status: proved
+      note: "For d = 2 m h + 3 on a nonexceptional band, every rule Q incurs loss at least (1 + b² / 2)² - 4 π / (m⁴ h³) at some sphere point. The gain over the best linear rule is at most 4 π / (m⁴ h³) ≤ 32 π / (d - 3)³."
+    - source: "Lemma 8 (Finite cosine quadrature)"
+      lean: PolynomialDegree.Main.finite_cosine_quadrature
+      module: Solution
+      status: proved
+      note: "Real cosine consequence of Carathéodory-Fejér / Yang-Xie moment representation: PSD real Toeplitz matrix gives nonnegative weights on [0, π/2], and PD Toeplitz matrix gives positive quadrature charging any prescribed angle t."
+    - source: "Lemma 9 (The moment determinant)"
+      lean: PolynomialDegree.Main.moment_determinant
+      module: Solution
+      status: proved
+      note: "Cleared-denominator real Toeplitz moment determinant identity (specializing Pastro's moments and Vinet-Zhedanov 2001 via real column elimination specializing Krattenthaler 1999 Lemma 3)."
+    - source: "Theorem 12 (Appendix A: A Euclidean ball, and the first improving degree)"
+      lean: PolynomialDegree.Main.ordinary_mean_degree_seven
+      module: Solution
+      status: proved
+      note: "Independent rational certificate for the ordinary mean on x₀² + x₁² + x₂² ≤ 2: linear minimax risk 1/4, no polynomial improvement through degree 6, strict uniform improvement at degree 7."
+    - source: "Appendix B (Lemma 13 and Proposition 14: Resonant finite-grid threshold and uniqueness)"
+      lean: PolynomialDegree.Main.resonant_grid_threshold_and_uniqueness
+      module: Solution
+      status: proved
+      note: "At δ = π / (2 (4 K + 1)) (T = 2 K + 1/2, K ≥ 1), explicit shifted grid proves unique linear optimality through degree 4 K on the sphere and strict improvement at degree 4 K + 1 on the ball."

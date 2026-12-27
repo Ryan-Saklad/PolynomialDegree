@@ -1,0 +1,18 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "PolynomialDegree.Main.total_classification",
+    "PolynomialDegree.Main.every_odd_degree_open_interval",
+    "PolynomialDegree.Main.gain_bound",
+    "PolynomialDegree.Main.finite_cosine_quadrature",
+    "PolynomialDegree.Main.moment_determinant",
+    "PolynomialDegree.Main.ordinary_mean_degree_seven",
+    "PolynomialDegree.Main.resonant_grid_threshold_and_uniqueness"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}
